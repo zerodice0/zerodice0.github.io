@@ -136,7 +136,9 @@ li+li{margin-top:var(--space-1)}
 .game-availability{margin-top:var(--space-3)}
 .release-status{font-size:var(--t-small);font-weight:700;color:var(--section-accent)}
 .button{justify-content:center;min-height:52px;padding:var(--space-1) var(--space-3);background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:8px;font-size:var(--t-small);font-weight:700;text-align:center;text-decoration:none}
-.button.play{margin-top:var(--space-1);background:var(--brown);color:var(--paper);border-color:var(--brown)}
+.game-actions{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-1) var(--space-3);margin-top:var(--space-1)}
+.game-page-link{font-size:var(--t-small);font-weight:700}
+.button.play{background:var(--brown);color:var(--paper);border-color:var(--brown)}
 .game-links{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-3);margin-top:var(--space-3)}
 .game-links a{font-size:var(--t-small)}
 .express .game-links a[aria-current]{text-decoration-color:var(--red)}
@@ -146,6 +148,7 @@ li+li{margin-top:var(--space-1)}
 .alchemist .game-copy{grid-column:2;grid-row:1}
 .alchemist .game-art{grid-column:1;grid-row:1}
 .workshop-art{width:100%;aspect-ratio:3/2}
+.feature-art{width:100%;aspect-ratio:1024/500}
 .screenshot-carousel{--screen-height:320px;--screen-gap:12px;--carousel-inset:max(var(--wrap-gutter),calc((100% - var(--wrap-max)) / 2));position:relative;margin-top:var(--space-6)}
 .play-screens{display:flex;gap:var(--screen-gap);list-style:none;margin:0;padding-block:4px;padding-inline:var(--carousel-inset);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--carousel-inset);scrollbar-width:none}
 .play-screens::-webkit-scrollbar{display:none}
@@ -163,6 +166,30 @@ li+li{margin-top:var(--space-1)}
   .carousel-button:not([hidden]){display:flex}
   .carousel-button:hover:not(:disabled){background:var(--section-text);color:var(--section-bg)}
 }
+
+/* A game's own page: the home introduction and strip, then how to play, Kidori and plain facts. */
+.game-page{padding-top:var(--space-8)}
+.game-page h2,.other-game h2{font-size:var(--t-feature)}
+.game-note{margin-top:var(--space-2);font-size:var(--t-small)}
+.game-section{margin-top:var(--space-8)}
+.how-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3) var(--space-6);list-style:none;margin:var(--space-3) 0 0;padding:0;counter-reset:step}
+.how-steps>li{margin:0;counter-increment:step}
+.how-steps h3{font-size:var(--t-body);line-height:1.4}
+.how-steps h3::before{content:counter(step) ". "}
+.how-steps p{margin-top:var(--space-1)}
+.game-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6) var(--space-8)}
+.game-details p{margin-top:var(--space-3)}
+.game-facts{margin:var(--space-3) 0 0}
+.game-facts>div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:var(--space-2);font-size:var(--t-small)}
+.game-facts>div+div{margin-top:var(--space-1)}
+.game-facts dt{font-weight:700;color:var(--section-accent)}
+.game-facts dd{margin:0}
+.game-facts dd span{display:block}
+.game-page>.wrap>.game-links{margin-top:var(--space-6)}
+.game-video{display:block;width:100%;max-width:800px;height:auto;aspect-ratio:16/9;margin-top:var(--space-3);border:0;border-radius:12px}
+.other-game{padding-block:var(--space-6)}
+.other-game .game-tagline{margin-top:var(--space-2)}
+.other-game .game-page-link{margin-top:var(--space-1)}
 
 /* The same modest developer close appears on every page. */
 .site-footer{padding-block:var(--section-padding) var(--space-4)}
@@ -250,6 +277,10 @@ th:first-child{width:31%}
   .alchemist .game-copy,.alchemist .game-art{grid-column:auto;grid-row:auto}
   .screenshot-carousel{margin-top:40px}
   .footer-inner{grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
+  .game-page{padding-top:var(--space-4)}
+  .game-section{margin-top:var(--space-6)}
+  .how-steps,.game-details{grid-template-columns:minmax(0,1fr)}
+  .game-facts>div{grid-template-columns:7em minmax(0,1fr)}
   .signature{justify-self:start}
   .footer-bottom{grid-column:auto;justify-content:flex-start}
   .footer-bottom>.main-nav{flex-basis:100%}
