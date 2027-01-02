@@ -147,7 +147,6 @@ li+li{margin-top:var(--space-1)}
 .title-poster{width:100%;max-width:400px;aspect-ratio:780/1140;justify-self:end;align-self:start}
 .alchemist .game-copy{grid-column:2;grid-row:1}
 .alchemist .game-art{grid-column:1;grid-row:1}
-.workshop-art{width:100%;aspect-ratio:3/2}
 .feature-art{width:100%;aspect-ratio:1024/500}
 .screenshot-carousel{--screen-height:320px;--screen-gap:12px;--carousel-inset:max(var(--wrap-gutter),calc((100% - var(--wrap-max)) / 2));position:relative;margin-top:var(--space-6)}
 .play-screens{display:flex;gap:var(--screen-gap);list-style:none;margin:0;padding-block:4px;padding-inline:var(--carousel-inset);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--carousel-inset);scrollbar-width:none}
